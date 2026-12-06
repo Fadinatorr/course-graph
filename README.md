@@ -130,12 +130,24 @@ year, and offering seasons should only be added when confirmed.
 
 ## Deploy
 
-```bash
-npm run build
-# upload out/ to Cloudflare Pages, Netlify, GitHub Pages, or Vercel
+The app is a static export: `npm run build` writes `out/`.
+
+### GitHub Pages
+
+Pushing to `main` runs `.github/workflows/deploy.yml`, which builds with `GITHUB_PAGES=true`
+(base path `/course-graph`) and publishes `out/` to GitHub Pages. The workflow also runs the tests,
+typecheck, and catalog validation before deploying.
+
+The site is served at:
+
+```
+https://<owner>.github.io/course-graph/
 ```
 
-No environment variables or server settings are required.
+### Other hosts
+
+Upload `out/` to Cloudflare Pages, Netlify, or Vercel. Those hosts serve from the root, so build
+without `GITHUB_PAGES` set. No environment variables or server settings are required.
 
 ## Roadmap
 
