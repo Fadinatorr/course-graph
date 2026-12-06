@@ -44,9 +44,16 @@ describe("Bahria suggested plan", () => {
     const analysis = analyzePlan(bahriaCatalog, samplePlan(bahriaCatalog));
 
     expect(analysis.issues).toEqual([]);
-    expect(analysis.totalCredits).toBe(61);
-    expect(analysis.totalCourses).toBe(18);
+    expect(analysis.totalCredits).toBe(91);
+    expect(analysis.totalCourses).toBe(28);
     expect(analysis.requirements.every((group) => group.satisfied)).toBe(true);
+
+    const cyber = analysis.requirements.find(
+      (group) => group.id === "cyber-security-electives",
+    );
+    expect(cyber?.completedCourses).toHaveLength(8);
+    expect(cyber?.targetCourses).toBe(8);
+    expect(cyber?.satisfied).toBe(true);
   });
 
   it("requires Data Structures before Design and Analysis of Algorithms", () => {

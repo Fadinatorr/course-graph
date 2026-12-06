@@ -17,7 +17,8 @@ function IssueList({ issues }: { issues: Issue[] }) {
   if (issues.length === 0) {
     return (
       <p className="check-ok">
-        No conflicts. Prerequisites, offerings, and credit loads all check out.
+        No conflicts. Prerequisites and credit loads check out. Confirm offering
+        seasons in your CMS.
       </p>
     );
   }

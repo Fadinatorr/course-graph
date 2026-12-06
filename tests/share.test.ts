@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { bahriaCatalog } from "../lib/bahria-catalog";
 import { demoCatalog } from "../lib/demo-catalog";
 import { samplePlan } from "../lib/sample-plan";
 import { decodePlan, encodePlan, planFromLocationHash } from "../lib/share";
@@ -10,6 +11,17 @@ describe("plan sharing", () => {
     const decoded = decodePlan(encoded, demoCatalog);
 
     expect(encoded).not.toMatch(/[+/=]/);
+    expect(decoded?.terms.map((term) => term.courses)).toEqual(
+      plan.terms.map((term) => term.courses),
+    );
+  });
+
+  it("round-trips the Bahria suggested plan", () => {
+    const plan = samplePlan(bahriaCatalog);
+    const encoded = encodePlan(plan);
+    const decoded = decodePlan(encoded, bahriaCatalog);
+
+    expect(decoded).not.toBeNull();
     expect(decoded?.terms.map((term) => term.courses)).toEqual(
       plan.terms.map((term) => term.courses),
     );

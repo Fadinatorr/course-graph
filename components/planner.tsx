@@ -142,8 +142,8 @@ export function Planner({ catalog }: { catalog: Catalog }) {
           </p>
           <h1>Plan your CS degree without guessing.</h1>
           <p className="lede">
-            Add courses to semesters. CourseGraph checks prerequisites, offering
-            seasons, and credit loads as you go.
+            Add courses to semesters. CourseGraph checks prerequisites and credit
+            loads as you go, so conflicts surface before registration.
           </p>
           <p className="demo-note">
             {catalog.disclaimer ??

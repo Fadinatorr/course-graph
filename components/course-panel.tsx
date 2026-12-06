@@ -128,7 +128,7 @@ export function CoursePanel({
                       <p className="course-meta">
                         {course.prereqs
                           ? `Prereq: ${formatPrereq(course.prereqs)}`
-                          : "No prerequisites"}
+                          : "No listed prerequisites"}
                         {course.labCode ? (
                           <>
                             <span aria-hidden="true"> · </span>

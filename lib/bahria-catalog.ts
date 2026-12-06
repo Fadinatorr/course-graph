@@ -7,11 +7,12 @@ import type { Catalog } from "./types";
  * Source: the university's published BS Computer Science roadmap
  * (Academic Roadmap, Islamabad) and the Fall 2025 prospectus.
  *
- * Scope: the CS core plus the capstone and internship. Specialization
- * electives, professional certification, math, and general education courses
- * are deliberately excluded from v1. The published roadmap does not include
- * offering seasons, so `offered` is omitted rather than guessed; the planner
- * will not claim a course is unavailable in a term until that data is verified.
+ * Scope: the CS core, capstone, internship, and the Cyber Security
+ * specialization electives (choose 8 of 16). Math, general education,
+ * professional certification, IDS optional, and Quran courses are excluded.
+ * The roadmap does not publish offering seasons or prerequisites for the
+ * specialization pool, so those fields are omitted rather than guessed; the
+ * planner will not claim a course is unavailable until that data is verified.
  *
  * Theory and lab rows from the roadmap are combined into one planned course
  * (e.g. CSC 113 + CSL 113 = 4 credits).
@@ -19,12 +20,12 @@ import type { Catalog } from "./types";
 export const bahriaCatalog: Catalog = {
   id: "bahria-bscs-islamabad-2025",
   university: "Bahria University",
-  campus: "Islamabad",
+  campus: "Islamabad E-8",
   program: "BS Computer Science",
   year: "2025–2029",
   defaultStartYear: 2025,
   disclaimer:
-    "Unofficial planner based on Bahria University Islamabad's published 2025 BS CS roadmap. Core courses only; electives, math, and general education are not included. Verify offerings and requirements in your CMS and with your advisor.",
+    "Unofficial planner based on Bahria University Islamabad's published 2025 BS CS roadmap. Includes the CS core and the Cyber Security specialization (choose 8 of 16 electives). Math, general education, Quran, professional certification, and IDS optional courses are not included. Verify offerings and requirements in your CMS and with your advisor.",
   courses: [
     {
       code: "CSC 113",
@@ -42,6 +43,14 @@ export const bahriaCatalog: Catalog = {
       description: "Supporting science course required before Digital Design.",
     },
     {
+      code: "CSC 114",
+      title: "Introduction to Information & Communication Technology",
+      credits: 3,
+      labCode: "CSL 114",
+      description:
+        "Computing fundamentals, hardware and software, networks, and productivity tools.",
+    },
+    {
       code: "CSC 210",
       title: "Object Oriented Programming",
       credits: 4,
@@ -57,6 +66,13 @@ export const bahriaCatalog: Catalog = {
       labCode: "CEL 122",
       prereqs: courseReq("GSC 114"),
       description: "Boolean algebra, combinational and sequential logic, and lab work.",
+    },
+    {
+      code: "CSC 309",
+      title: "Professional Practices",
+      credits: 3,
+      description:
+        "Professional ethics, communication, teamwork, and the social context of computing.",
     },
     {
       code: "CSC 221",
@@ -143,6 +159,134 @@ export const bahriaCatalog: Catalog = {
       description:
         "Virtualization, cloud service models, containers, and deploying applications.",
     },
+    // Cyber Security specialization pool: choose 8 of 16 (24 credits).
+    // The published specialization table does not list prerequisites.
+    {
+      code: "CCS 380",
+      title: "Information Assurance",
+      credits: 3,
+      description:
+        "Security governance, risk, controls, and assurance across information systems.",
+    },
+    {
+      code: "NIC 386",
+      title: "Network Security",
+      credits: 3,
+      labCode: "NIL 386",
+      description:
+        "Securing networks: threats, firewalls, VPNs, intrusion detection, and defense in depth.",
+    },
+    {
+      code: "CCS 382",
+      title: "Secure Software Design and Development",
+      credits: 3,
+      labCode: "CCL 382",
+      description:
+        "Threat modeling, secure coding, and building security into the software lifecycle.",
+    },
+    {
+      code: "CCS 383",
+      title: "Digital Forensics and Incident Response",
+      credits: 3,
+      labCode: "CCL 383",
+      description:
+        "Evidence handling, forensic tooling, and responding to security incidents.",
+    },
+    {
+      code: "CCS 384",
+      title: "Applied Cryptography",
+      credits: 3,
+      labCode: "CCL 384",
+      description:
+        "Symmetric and public-key cryptography, hashing, signatures, and protocols.",
+    },
+    {
+      code: "CCS 385",
+      title: "Vulnerability Assessment and Penetration Testing",
+      credits: 3,
+      labCode: "CCL 385",
+      description:
+        "Finding, validating, and reporting vulnerabilities through ethical testing.",
+    },
+    {
+      code: "CCS 386",
+      title: "Ethics in Cyber Security",
+      credits: 3,
+      labCode: "CCL 386",
+      description:
+        "Professional ethics, law, privacy, and responsible disclosure in security.",
+    },
+    {
+      code: "CCS 387",
+      title: "Cloud Security",
+      credits: 3,
+      labCode: "CCL 387",
+      description:
+        "Cloud threat models, identity, encryption, and securing cloud workloads.",
+    },
+    {
+      code: "CCS 388",
+      title: "Embedded Systems Security",
+      credits: 3,
+      labCode: "CCL 388",
+      description:
+        "Security of firmware, IoT devices, and resource-constrained systems.",
+    },
+    {
+      code: "CCS 389",
+      title: "Artificial Intelligence for Cyber Security",
+      credits: 3,
+      labCode: "CCL 389",
+      description:
+        "Applying machine learning to detection, response, and security analytics.",
+    },
+    {
+      code: "IOT 390",
+      title: "IoT Security",
+      credits: 3,
+      labCode: "IOL 390",
+      description:
+        "Securing IoT architectures, devices, protocols, and data.",
+    },
+    {
+      code: "CCS 391",
+      title: "Open-Source Intelligence Techniques",
+      credits: 3,
+      labCode: "CCL 391",
+      description:
+        "Collecting and analyzing publicly available data for security investigations.",
+    },
+    {
+      code: "CCS 392",
+      title: "Cyber Security Policy and Governance",
+      credits: 3,
+      description:
+        "Policy, compliance, standards, and governance for cyber security programs.",
+    },
+    {
+      code: "CCS 393",
+      title: "Quantum Security",
+      credits: 3,
+      labCode: "CCL 393",
+      description:
+        "Post-quantum cryptography and the security implications of quantum computing.",
+    },
+    {
+      code: "CCS 394",
+      title: "Blockchain and Web 3 Security",
+      credits: 3,
+      labCode: "CCL 394",
+      description:
+        "Security of distributed ledgers, smart contracts, and Web3 applications.",
+    },
+    {
+      code: "CCS 395",
+      title: "Wireless and Mobile Security",
+      credits: 3,
+      labCode: "CCL 395",
+      description:
+        "Threats and defenses for wireless networks and mobile platforms.",
+    },
     {
       code: "FYP 400-I",
       title: "Final Year Project — I",
@@ -173,8 +317,10 @@ export const bahriaCatalog: Catalog = {
       kind: "all",
       courses: [
         "CSC 113",
+        "CSC 114",
         "CSC 210",
         "CEN 122",
+        "CSC 309",
         "CSC 221",
         "CSC 220",
         "CSC 320",
@@ -195,6 +341,30 @@ export const bahriaCatalog: Catalog = {
       courses: ["GSC 114"],
     },
     {
+      id: "cyber-security-electives",
+      name: "Cyber Security specialization",
+      kind: "choose",
+      minCourses: 8,
+      courses: [
+        "CCS 380",
+        "NIC 386",
+        "CCS 382",
+        "CCS 383",
+        "CCS 384",
+        "CCS 385",
+        "CCS 386",
+        "CCS 387",
+        "CCS 388",
+        "CCS 389",
+        "IOT 390",
+        "CCS 391",
+        "CCS 392",
+        "CCS 393",
+        "CCS 394",
+        "CCS 395",
+      ],
+    },
+    {
       id: "capstone",
       name: "Capstone",
       kind: "all",
@@ -208,13 +378,19 @@ export const bahriaCatalog: Catalog = {
     },
   ],
   suggestedPlan: [
-    { termIndex: 0, courses: ["CSC 113", "GSC 114"] },
-    { termIndex: 1, courses: ["CSC 210", "CEN 122"] },
+    { termIndex: 0, courses: ["CSC 113", "CSC 114", "GSC 114"] },
+    { termIndex: 1, courses: ["CSC 210", "CEN 122", "CSC 309"] },
     { termIndex: 2, courses: ["CSC 221", "CSC 220", "CSC 320"] },
     { termIndex: 3, courses: ["SEN 220", "CEN 327", "CSC 321"] },
     { termIndex: 4, courses: ["CSC 315", "CEN 223", "AIC 201", "CSC 407"] },
-    { termIndex: 5, courses: ["CSC 490"] },
-    { termIndex: 6, courses: ["FYP 400-I"] },
+    {
+      termIndex: 5,
+      courses: ["CCS 380", "NIC 386", "CCS 382", "CCS 384", "CSC 490"],
+    },
+    {
+      termIndex: 6,
+      courses: ["CCS 383", "CCS 385", "CCS 387", "CCS 388", "FYP 400-I"],
+    },
     { termIndex: 7, courses: ["FYP 400-II", "SDW 498"] },
   ],
 };

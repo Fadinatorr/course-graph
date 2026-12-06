@@ -45,13 +45,34 @@ describe("Bahria catalog", () => {
 
   it("models the 2025 intake and combines theory with labs", () => {
     expect(bahriaCatalog.year).toBe("2025–2029");
-    expect(bahriaCatalog.campus).toBe("Islamabad");
+    expect(bahriaCatalog.campus).toBe("Islamabad E-8");
 
     const programming = bahriaCatalog.courses.find(
       (course) => course.code === "CSC 113",
     );
     expect(programming?.credits).toBe(4);
     expect(programming?.labCode).toBe("CSL 113");
+  });
+
+  it("offers 16 Cyber Security electives and requires 8", () => {
+    const group = bahriaCatalog.requirements.find(
+      (candidate) => candidate.id === "cyber-security-electives",
+    );
+
+    expect(group?.kind).toBe("choose");
+    expect(group?.minCourses).toBe(8);
+    expect(group?.courses).toHaveLength(16);
+
+    const electives = bahriaCatalog.courses.filter((course) =>
+      group?.courses.includes(course.code),
+    );
+    expect(electives).toHaveLength(16);
+    expect(electives.every((course) => course.credits === 3)).toBe(true);
+
+    const networkSecurity = electives.find(
+      (course) => course.code === "NIC 386",
+    );
+    expect(networkSecurity?.labCode).toBe("NIL 386");
   });
 
   it("does not invent offering seasons", () => {
