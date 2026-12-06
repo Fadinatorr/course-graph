@@ -6,6 +6,8 @@ Science, 2025 intake**, with the **Cyber Security specialization**.
 Add courses to semesters and see immediately when a prerequisite, duplicate, or credit load breaks.
 Built as a **fully static site**: no accounts, no backend, and the whole plan lives in the URL.
 
+**Live:** https://fadinatorr.github.io/course-graph/
+
 > **Status:** v1.1. The planner covers **28 courses / 91 of the degree's 132 credits**: the
 > computing core, capstone, internship, and choose 8 of 16 Cyber Security electives. Math, general
 > education, Quran, professional certification, and IDS optional courses are not included yet.
@@ -141,7 +143,7 @@ typecheck, and catalog validation before deploying.
 The site is served at:
 
 ```
-https://<owner>.github.io/course-graph/
+https://fadinatorr.github.io/course-graph/
 ```
 
 ### Other hosts
