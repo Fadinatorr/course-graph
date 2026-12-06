@@ -211,7 +211,16 @@ export function Planner({ catalog }: { catalog: Catalog }) {
         <span>
           Static site · plans saved in your link · no account, no tracking
         </span>
-        <span>Unofficial planning tool</span>
+        <span>
+          Unofficial planning tool ·{" "}
+          <a
+            href="https://github.com/Fadinatorr/course-graph/issues/new"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Report an issue
+          </a>
+        </span>
       </footer>
     </div>
   );

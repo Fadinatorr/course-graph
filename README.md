@@ -151,6 +151,15 @@ https://fadinatorr.github.io/course-graph/
 Upload `out/` to Cloudflare Pages, Netlify, or Vercel. Those hosts serve from the root, so build
 without `GITHUB_PAGES` set. No environment variables or server settings are required.
 
+## Feedback
+
+Found a wrong prerequisite, a missing course, or something confusing? Open an issue:
+
+https://github.com/Fadinatorr/course-graph/issues
+
+When reporting catalog data, include the course code and a screenshot or link from your official
+scheme so it can be verified.
+
 ## Roadmap
 
 - [x] Encode the Bahria 2025 core catalog
