@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { bahriaCatalog } from "../lib/bahria-catalog";
 import { demoCatalog } from "../lib/demo-catalog";
 import { analyzePlan, emptyPlan, termCredits } from "../lib/plan";
 import { samplePlan } from "../lib/sample-plan";
@@ -35,6 +36,38 @@ describe("samplePlan", () => {
   it("counts credits per term", () => {
     const plan = samplePlan(demoCatalog);
     expect(termCredits(findTerm(plan, "2027-fall"), demoCatalog)).toBe(9);
+  });
+});
+
+describe("Bahria suggested plan", () => {
+  it("follows the published roadmap with no conflicts", () => {
+    const analysis = analyzePlan(bahriaCatalog, samplePlan(bahriaCatalog));
+
+    expect(analysis.issues).toEqual([]);
+    expect(analysis.totalCredits).toBe(61);
+    expect(analysis.totalCourses).toBe(18);
+    expect(analysis.requirements.every((group) => group.satisfied)).toBe(true);
+  });
+
+  it("requires Data Structures before Design and Analysis of Algorithms", () => {
+    const plan = emptyPlan(bahriaCatalog);
+    findTerm(plan, "2026-fall").courses.push("CSC 321");
+
+    const analysis = analyzePlan(bahriaCatalog, plan);
+    const issue = analysis.issues.find(
+      (candidate) =>
+        candidate.code === "unmet-prereq" &&
+        candidate.courseCode === "CSC 321",
+    );
+
+    expect(issue?.message).toContain("requires CSC 221 completed before Fall 2026");
+  });
+
+  it("does not invent season conflicts when offerings are unknown", () => {
+    const analysis = analyzePlan(bahriaCatalog, samplePlan(bahriaCatalog));
+    expect(analysis.issues.some((issue) => issue.code === "not-offered")).toBe(
+      false,
+    );
   });
 });
 

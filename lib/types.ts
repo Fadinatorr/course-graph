@@ -10,7 +10,10 @@ export type Course = {
   code: string;
   title: string;
   credits: number;
-  offered: Season[];
+  /** Lab course code when theory and lab are planned together (e.g. CSL 113). */
+  labCode?: string;
+  /** Omitted when offering seasons have not been verified for this catalog. */
+  offered?: Season[];
   prereqs?: Prereq;
   coreqs?: Prereq;
   description?: string;
@@ -26,12 +29,21 @@ export type RequirementGroup = {
   minCourses?: number;
 };
 
+export type SuggestedTerm = {
+  /** Zero-based index into the generated fall/spring terms. */
+  termIndex: number;
+  courses: string[];
+};
+
 export type Catalog = {
   id: string;
   university: string;
+  campus?: string;
   program: string;
   year: string;
   defaultStartYear: number;
+  disclaimer?: string;
+  suggestedPlan?: SuggestedTerm[];
   courses: Course[];
   requirements: RequirementGroup[];
 };

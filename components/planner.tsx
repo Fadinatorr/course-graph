@@ -137,7 +137,8 @@ export function Planner({ catalog }: { catalog: Catalog }) {
       <header className="hero">
         <div className="hero-copy">
           <p className="kicker">
-            CourseGraph · {catalog.university} · {catalog.year}
+            CourseGraph · {catalog.university}
+            {catalog.campus ? ` · ${catalog.campus}` : ""} · {catalog.year}
           </p>
           <h1>Plan your CS degree without guessing.</h1>
           <p className="lede">
@@ -145,8 +146,8 @@ export function Planner({ catalog }: { catalog: Catalog }) {
             seasons, and credit loads as you go.
           </p>
           <p className="demo-note">
-            Demo catalog for {catalog.program}. Always verify with your official
-            catalog and advisor.
+            {catalog.disclaimer ??
+              `Demo catalog for ${catalog.program}. Always verify with your official catalog and advisor.`}
           </p>
         </div>
         <div className="hero-actions">

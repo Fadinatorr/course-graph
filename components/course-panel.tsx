@@ -129,10 +129,18 @@ export function CoursePanel({
                         {course.prereqs
                           ? `Prereq: ${formatPrereq(course.prereqs)}`
                           : "No prerequisites"}
+                        {course.labCode ? (
+                          <>
+                            <span aria-hidden="true"> · </span>
+                            Lab {course.labCode}
+                          </>
+                        ) : null}
                         <span aria-hidden="true"> · </span>
-                        {course.offered
-                          .map((season) => SEASON_LABEL[season])
-                          .join(", ")}
+                        {course.offered?.length
+                          ? course.offered
+                              .map((season) => SEASON_LABEL[season])
+                              .join(", ")
+                          : "Offering: check CMS"}
                       </p>
                     </div>
                     <button

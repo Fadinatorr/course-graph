@@ -71,8 +71,8 @@ export function validateCatalog(catalog: Catalog): string[] {
     if (!Number.isInteger(course.credits) || course.credits <= 0) {
       problems.push(`${course.code} has invalid credits: ${course.credits}.`);
     }
-    if (course.offered.length === 0) {
-      problems.push(`${course.code} is never offered.`);
+    if (course.offered && course.offered.length === 0) {
+      problems.push(`${course.code} has an empty offering list.`);
     }
     for (const ref of referencedCourses(course.prereqs)) {
       if (!byCode.has(ref)) {

@@ -112,7 +112,11 @@ export function analyzePlan(catalog: Catalog, plan: Plan): PlanAnalysis {
         seen.set(code, label);
       }
 
-      if (!course.offered.includes(term.season)) {
+      if (
+        course.offered &&
+        course.offered.length > 0 &&
+        !course.offered.includes(term.season)
+      ) {
         issues.push({
           severity: "error",
           code: "not-offered",

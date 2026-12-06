@@ -184,4 +184,14 @@ export const demoCatalog = {
       courses: ["CS 350", "CS 360", "CS 370", "CS 380", "CS 390"],
     },
   ],
+  suggestedPlan: [
+    { termIndex: 0, courses: ["CS 101"] },
+    { termIndex: 1, courses: ["CS 102"] },
+    { termIndex: 2, courses: ["CS 201", "CS 210"] },
+    { termIndex: 3, courses: ["CS 301", "CS 320"] },
+    { termIndex: 4, courses: ["CS 310", "CS 330", "CS 350"] },
+    { termIndex: 5, courses: ["CS 340", "CS 380"] },
+    { termIndex: 6, courses: ["CS 401", "CS 390"] },
+    { termIndex: 7, courses: ["CS 402"] },
+  ],
 } satisfies Catalog;

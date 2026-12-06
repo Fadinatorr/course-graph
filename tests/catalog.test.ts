@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { findPrereqCycle, indexCourses, validateCatalog } from "../lib/catalog";
+import { bahriaCatalog } from "../lib/bahria-catalog";
 import { demoCatalog } from "../lib/demo-catalog";
 import type { Catalog, Course, RequirementGroup } from "../lib/types";
 
@@ -34,6 +35,29 @@ describe("demo catalog", () => {
   it("contains enough courses for a full plan", () => {
     expect(demoCatalog.courses.length).toBeGreaterThanOrEqual(16);
     expect(demoCatalog.requirements).toHaveLength(2);
+  });
+});
+
+describe("Bahria catalog", () => {
+  it("passes structural validation", () => {
+    expect(validateCatalog(bahriaCatalog)).toEqual([]);
+  });
+
+  it("models the 2025 intake and combines theory with labs", () => {
+    expect(bahriaCatalog.year).toBe("2025–2029");
+    expect(bahriaCatalog.campus).toBe("Islamabad");
+
+    const programming = bahriaCatalog.courses.find(
+      (course) => course.code === "CSC 113",
+    );
+    expect(programming?.credits).toBe(4);
+    expect(programming?.labCode).toBe("CSL 113");
+  });
+
+  it("does not invent offering seasons", () => {
+    for (const course of bahriaCatalog.courses) {
+      expect(course.offered).toBeUndefined();
+    }
   });
 });
 
@@ -111,8 +135,15 @@ describe("validateCatalog", () => {
     expect(findPrereqCycle(catalog)).toBeNull();
   });
 
-  it("reports courses that are never offered", () => {
+  it("reports courses with an empty offering list", () => {
     const catalog = makeCatalog([course("CS 101", { offered: [] })]);
-    expect(validateCatalog(catalog)).toContain("CS 101 is never offered.");
+    expect(validateCatalog(catalog)).toContain(
+      "CS 101 has an empty offering list.",
+    );
+  });
+
+  it("allows offerings to be unknown", () => {
+    const catalog = makeCatalog([course("CS 101", { offered: undefined })]);
+    expect(validateCatalog(catalog)).toEqual([]);
   });
 });
